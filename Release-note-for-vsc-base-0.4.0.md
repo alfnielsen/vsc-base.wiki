@@ -1,4 +1,4 @@
-## Release note for 0.4.0
+## Release note for vsc-base 0.4.0
 
 
 ### Breaking changes:
