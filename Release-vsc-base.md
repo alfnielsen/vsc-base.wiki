@@ -1,6 +1,5 @@
 ## Release note for vsc-base 0.4.0
 
-
 ### Breaking changes:
 
 Ts methods has been rename.
