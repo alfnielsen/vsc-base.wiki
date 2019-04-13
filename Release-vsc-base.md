@@ -10,7 +10,7 @@ _All methods that uses ts api is now moved to their own file in the base of the 
 _(Note: All development of vsc-base is done in vsc-script project! )_
 
 ### Add new method for using ts api
-vsc-base now has tsTransform which takes an string (typescript code) and transform it to a new string (typescript code).
+vsc-base now has tsTransform which takes a string (typescript code) and transform it to a new string (typescript code).
 It tsTransform uses transformers created with tsCreateTransformer and tsCreateRemoveNodesTransformer:
 
 ```ts
