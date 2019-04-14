@@ -6,7 +6,7 @@ Ts methods has been rename.
 Most important is loadTsModule which is now tsLoadModule.
 
 _For internal code_
-_All methods that uses ts api is now moved to their own file in the base of the project _
+_All methods that uses ts api is now moved to their own file in the base of the project_
 _(Note: All development of vsc-base is done in vsc-script project! )_
 
 ### Add new method for using ts api
