@@ -59,7 +59,7 @@ const dependencyList = {
    vscode: new Set<string>(),
 }
 // Find all Call Expressions, test if they use any of: vsc, ts, fs or vscode
-const collectDefs = vsc.tsNodeVisitorq((node): undefined => {
+const collectDefs = vsc.tsNodeVisitorq((node) => {
    if (!ts.isCallExpression(node)) { // is call expression
       return
    }
@@ -78,7 +78,7 @@ vsc.tsTransform(vscMethod, [collectDefs]);
 // Print result:
 for (const [key, arrSet] of Object.entries(dependencyList)) {
    const arr = [...arrSet] // convert to array (from set)
-   log += `${key}: (${arr.size})  ${vsc.toJSONString(arr)}\n`
+   log += `${key}: (${arr.length})  ${vsc.toJSONString(arr)}\n`
 }
 /*
 vsc: (3)  [
