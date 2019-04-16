@@ -5,7 +5,7 @@ tsTransformSourceFile is now: tsTransformNode.
 
 ### Added method
 
-new method **tsCreateNodeVisitor** and type **TsCreateNodeVisitorCallback**
+new method **tsCreateNodeVisitor** and type **TsNodeVisitorCallback**
 
 This is almost identical to tsCreateTransformer,
 except it only accepts a void returment because it dont repplace any nodes.
@@ -59,7 +59,7 @@ const dependencyList = {
    vscode: new Set<string>(),
 }
 // Find all Call Expressions, test if they use any of: vsc, ts, fs or vscode
-const collectDefs = vsc.tsNodeVisitorq((node) => {
+const collectDefs = vsc.tsCreateNodeVisitor((node) => {
    if (!ts.isCallExpression(node)) { // is call expression
       return
    }
