@@ -1,3 +1,86 @@
+## Release note for vsc-base 0.6.1
+
+### Breaking changes:
+maxDepthReplacer has lost Optional params: 'currentLevel: number = 0'
+This is because it now uses the new objectWalker internally.
+
+### Added method
+objectWalker
+
+The new objectWalker method is primary a debug/logging tool.
+
+It walks trough an object children and create a deep clone of the object.
+
+The objectWalker is now the base for keyValueReplacer og maxDepthReplacer.
+
+```ts
+export const keyValueReplacer = (obj: unknown, key: string, newValue: any): any => {
+   const walkedObj = objectWalker(obj, (state) => {
+      if (state.key === key) {
+         state.replace(newValue)
+      }
+   })
+   return walkedObj
+}
+export const maxDepthReplacer = (obj: unknown, maxDepth: number): any => {
+   const walkedObj = objectWalker(obj, (state) => {
+      if (state.depth >= maxDepth) {
+         state.replace(
+            Array.isArray(state.ancestors[0])
+               ? `[vsc: maxDepth ${maxDepth} reached - Array]`
+               : `[vsc: maxDepth ${maxDepth} reached - Object]`
+         )
+      }
+   })
+   return walkedObj
+}
+```
+
+The objectWalker take an object to walk,
+(Goes trough each object property/array item, and repeat this if the item is an object or array)
+
+It applies the callback for each item (child) which is called with a state object.
+
+The state object contains for state values for the current iteration,
+and a replace method for replacing the current item (child), and a stop method.
+
+```ts
+interface ObjectWalkerCallbackState {
+   /**
+    * The current child. (Any type)
+    */
+   obj: any,
+   /**
+    * The key for this child (a string if its in an object, a number if its in a list)
+    */
+   key: string | number,
+   /**
+    * The depth is how many step down an ancestor tree the iteration currently is in.
+    */
+   depth: number,
+   /**
+    * List with the ancestors (object or array)
+    */
+   ancestors: (object | Array<any>)[],
+   /**
+    * List with the ancestors keys (string for object, number for array item)
+    */
+   ancestorKeys: (string | number)[]
+   /**
+    * Replace the current child in parent object/array
+    */
+   replace: (val: any) => void,
+   /**
+    * Stop the recursive iteration in the walker. \ 
+    * Everything stops after calling this method. \
+    * The return object (which is copying itself from the original method), \
+    * will only be fill with properties until the point of the stop call.
+    */
+   stop: () => void,
+}
+```
+
+
 ## Release note for vsc-base 0.5.0
 
 ### Breaking changes:
