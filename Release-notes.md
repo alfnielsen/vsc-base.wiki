@@ -5,7 +5,7 @@ maxDepthReplacer has lost Optional params: 'currentLevel: number = 0'
 This is because it now uses the new objectWalker internally.
 
 ### Added method
-objectWalker
+New method for walking and mutating objects: **objectWalker**
 
 The new objectWalker method is primary a debug/logging tool.
 
@@ -15,7 +15,7 @@ The objectWalker is now the base for keyValueReplacer og maxDepthReplacer.
 
 ```ts
 export const keyValueReplacer = (obj: unknown, key: string, newValue: any): any => {
-   const walkedObj = objectWalker(obj, (state) => {
+   const walkedObj = vsc.objectWalker(obj, (state) => {
       if (state.key === key) {
          state.replace(newValue)
       }
@@ -23,7 +23,7 @@ export const keyValueReplacer = (obj: unknown, key: string, newValue: any): any 
    return walkedObj
 }
 export const maxDepthReplacer = (obj: unknown, maxDepth: number): any => {
-   const walkedObj = objectWalker(obj, (state) => {
+   const walkedObj = vsc.objectWalker(obj, (state) => {
       if (state.depth >= maxDepth) {
          state.replace(
             Array.isArray(state.ancestors[0])
