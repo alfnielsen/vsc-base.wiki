@@ -1,3 +1,58 @@
+## 0.8.0
+
+### General
+The project is soon ready for the first version.
+
+It still need some method for system handling, 
+but in this release new ts methods has been added for easy find, match and change ts ast three.
+
+This means that its now easy to find a node in a ts document, 
+either one loadet with [getFileContent](http://vsc-base.org/#getFileContent) or the active open document
+with [getDocumentContent](http://vsc-base.org/#getDocumentContent).
+
+You can use the new find and match methods in transformers ([tsCreateTransformer](http://vsc-base.org/#tsCreateTransformer) or [tsCreateRemoveNodesTransformer](http://vsc-base.org/#tsCreateRemoveNodesTransformer))
+or in [tsFindNodePositionFromContent](http://vsc-base.org/#tsFindNodePositionFromContent).
+
+
+### Breaking changes
+
+tsFindNodePosition is now tsFindNodePositionFromContent
+
+Remove TsNodeVisitorCallback type to make vscode autocomplete more readable.
+(When it was a ts type, the autocomplete did not show the callback interface, just the type name)
+
+Remove TsFindNodePositionCallback type.
+Remove TsTransformerCallback type.
+Remove TsMatchVariable type.
+Remove TsMatchFunction type.
+Remove TsMatchObjectProperty type.
+
+node params now accept undefined to make it easy to use. (avoid undefined check)
+(If it undefined it simply return false)
+
+Optional 'matchName' for all the above match function now accepts a string.
+(On string it matches the entire name)
+
+### Added
+
+new method ts methods:
+
+-  [tsMatchEnum](http://vsc-base.org/#tsMatchEnum)
+-  [tsMatchEnumMember](http://vsc-base.org/#tsMatchEnumMember)
+-  [tsMatchValue](http://vsc-base.org/#tsMatchValue)
+
+-  [tsFindChild](http://vsc-base.org/#tsFindChild)
+-  [tsHasChild](http://vsc-base.org/#tsHasChild)
+-  [tsFindGrandChild](http://vsc-base.org/#tsFindGrandChild)
+-  [tsHasGrandChild](http://vsc-base.org/#tsHasGrandChild)
+-  [tsHasGrandChilds](http://vsc-base.org/#tsHasGrandChilds)
+-  [tsFindParent](http://vsc-base.org/#tsFindParent)
+-  [tsFindAncestor](http://vsc-base.org/#tsFindAncestor)
+-  [tsHasAncestor](http://vsc-base.org/#tsHasAncestor)
+
+Add optional matches for all 'Match' method has new optional match options.
+
+
 ## 0.7.0
 
 ### General
@@ -6,7 +61,7 @@ This update has a lot of small changes.
 
 It is primary done, to make the tsTranspiling work naturally with vscode.
 
-There is now the new [tsFindNodePosition](http://vsc-base.org/#tsFindNodePosition).
+There is now the new (~~tsFindNodePosition~~)[tsFindNodePositionFromContent](http://vsc-base.org/#tsFindNodePositionFromContent).
 This is internally an transformer with a visitor callback like the tsCreatorTranformer,
 but it accepts only a returned boolean.
 
@@ -129,7 +184,7 @@ import * as cp from 'child-process-promise'
 
 **new ts method**
 
--  [tsFindNodePosition](http://vsc-base.orb/#tsFindNodePosition)
+-  (~~tsFindNodePosition~~)[tsFindNodePositionFromContent](http://vsc-base.org/#tsFindNodePositionFromContent)
 -  [tsMatchVariable](http://vsc-base.orb/#tsMatchVariable)
 -  [tsMatchObjectProperty](http://vsc-base.orb/#tsMatchObjectProperty)
 -  [tsMatchFunction](http://vsc-base.orb/#tsMatchFunction)
