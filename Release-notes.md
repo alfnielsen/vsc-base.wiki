@@ -1,4 +1,4 @@
-## 0.8.2
+## 0.8.2 + 0.8.3
 
 All tsMatch methods (except tsMatchValue),
 now return the node casted as the node type.
