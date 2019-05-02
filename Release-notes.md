@@ -1,3 +1,12 @@
+## 0.8.2
+
+All tsMatch methods (except tsMatchValue),
+now return the node casted as the node type.
+
+This is because typescript/vscode did not understand the node type,
+so you would need to do another ts.isType for casting.
+
+
 ## 0.8.0
 
 ### General
