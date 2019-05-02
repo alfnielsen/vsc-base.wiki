@@ -1,3 +1,21 @@
+## 0.8.4
+
+Add ts methods
+
+-  [tsMatchIdentifier](http://vsc-base.org/#tsMatchIdentifier)
+-  [tsMatchInterface](http://vsc-base.org/#tsMatchInterface)
+-  [tsMatchTypeRef](http://vsc-base.org/#tsMatchTypeRef)
+-  [tsMatchNode](http://vsc-base.org/#tsMatchNode)
+
+The new tsMacthIdentifier is really good for smart search and replace for type/interface/variable name.
+
+The new tsMatchNode is a genelized method taking hasAncestor and grandchild methods.
+and it test is the name has an initializer used for value test,
+aswell as test if it has an name (identifier) used for name test.
+
+**Internal updates:**
+All tsMatch methods now use tsMatchNode
+
 ## 0.8.2 + 0.8.3
 
 All tsMatch methods (except tsMatchValue),
