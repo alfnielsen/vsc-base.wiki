@@ -1,3 +1,10 @@
+## 0.8.5
+
+**Internal**
+Move @types/fs-extra from devDependencies to dependencies.
+Other extension using vsc-base that dont use fs-extra needs the typings.
+(for ts building process)
+
 ## 0.8.4
 
 Add ts methods
