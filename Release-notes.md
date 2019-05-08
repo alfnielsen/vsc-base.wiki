@@ -44,6 +44,7 @@ This is used to only match nodes from a specific point an a source.
 tsIsValue regexp match for strings and numbers is fixed.
 
 addSelection is now working correct
+
 addSelectionFromRange is now working correct
 
 ## 0.8.5
