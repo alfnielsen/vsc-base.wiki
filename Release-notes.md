@@ -3,7 +3,9 @@
 ### Breaking changes
 
 tsMatchValue is now [tsIsValue](http://vsc-base.ord/#tsIsValue)
+
 tsMatchNode is now [tsIsNode](http://vsc-base.ord/#tsIsNode)
+
 This is to follow a common pattern where 'is' returns a boolean,
 and 'match' returns a node.
 
