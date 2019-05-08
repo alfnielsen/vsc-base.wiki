@@ -2,9 +2,9 @@
 
 ### Breaking changes
 
-tsMatchValue is now tsIsValue
-tsMatchNode is now tsIsNode
-This is to follw a common pattern where 'is' returns a boolean,
+tsMatchValue is now [tsIsValue](http://vsc-base.ord/#tsIsValue)
+tsMatchNode is now [tsIsNode](http://vsc-base.ord/#tsIsNode)
+This is to follow a common pattern where 'is' returns a boolean,
 and 'match' returns a node.
 
 ### Small Breaking changes
@@ -12,25 +12,29 @@ and 'match' returns a node.
 createVscodeRangeAndPosition has now optional trimSpaces (default true).
 When ts returns pos and end from a node it includes leading and trailing space.
 For most transpiling we need to not have the spaces included.
-To enable priviues behavior set trimSpaces to false.
+To enable previous behavior set trimSpaces to false.
 
 ### Add
 
-tsIsObjectProperty,
-tsIsInterface,
-tsIsTypeRef,
-tsIsEnum,
-tsIsEnumMember,
-tsIsFunction,
-tsIsVariable,
-tsIsIdentifier,
+new ts methods:
 
-setSelections
-setSelectionsFromRanges
+- [tsIsObjectProperty](http://vsc-base.ord/#tsIsObjectProperty)
+- [tsIsInterface](http://vsc-base.ord/#tsIsInterface)
+- [tsIsTypeRef](http://vsc-base.ord/#tsIsTypeRef)
+- [tsIsEnum](http://vsc-base.ord/#tsIsEnum)
+- [tsIsEnumMember](http://vsc-base.ord/#tsIsEnumMember)
+- [tsIsFunction](http://vsc-base.ord/#tsIsFunction)
+- [tsIsVariable](http://vsc-base.ord/#tsIsVariable)
+- [tsIsIdentifier](http://vsc-base.ord/#tsIsIdentifier)
+
+new vscode methods:
+
+- [setSelections](http://vsc-base.ord/#setSelections)
+- [setSelectionsFromRanges](http://vsc-base.ord/#setSelectionsFromRanges)
 
 ### Changes
 
-tsFindNodePositionFromContent now takes a optional fromPosition (number).
+tsFindNodePositionFromContent now takes an optional fromPosition (number).
 This is used to only match nodes from a specific point an a source.
 
 ### Fixes:
