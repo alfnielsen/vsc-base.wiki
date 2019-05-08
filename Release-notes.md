@@ -1,3 +1,45 @@
+## 0.8.6
+
+### Breaking changes
+
+tsMatchValue is now tsIsValue
+tsMatchNode is now tsIsNode
+This is to follw a common pattern where 'is' returns a boolean,
+and 'match' returns a node.
+
+### Small Breaking changes
+
+createVscodeRangeAndPosition has now optional trimSpaces (default true).
+When ts returns pos and end from a node it includes leading and trailing space.
+For most transpiling we need to not have the spaces included.
+To enable priviues behavior set trimSpaces to false.
+
+### Add
+
+tsIsObjectProperty,
+tsIsInterface,
+tsIsTypeRef,
+tsIsEnum,
+tsIsEnumMember,
+tsIsFunction,
+tsIsVariable,
+tsIsIdentifier,
+
+setSelections
+setSelectionsFromRanges
+
+### Changes
+
+tsFindNodePositionFromContent now takes a optional fromPosition (number).
+This is used to only match nodes from a specific point an a source.
+
+### Fixes:
+
+tsIsValue regexp match for strings and numbers is fixed.
+
+addSelection is now working correct
+addSelectionFromRange is now working correct
+
 ## 0.8.5
 
 **Internal**
