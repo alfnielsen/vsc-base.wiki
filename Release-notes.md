@@ -1,3 +1,23 @@
+## 0.8.7
+
+### Add
+
+new system methods:
+
+-  [addFileContent](http://vsc-base.ord/#addFileContent)
+-  [emptyDir](http://vsc-base.ord/#emptyDir)
+-  [remove](http://vsc-base.ord/#remove)
+
+### Changes
+
+saveFileContent, copy, move and getReadStream now takes an optional options object.
+
+(The options is the fs and fs-extra options for the underlaying methods)
+
+vsc-base script docs contains the links the the doc for all underlaying method.
+
+getFileContent now takes an optional encoding (default is utf8)
+
 ## 0.8.6
 
 ### Breaking changes
