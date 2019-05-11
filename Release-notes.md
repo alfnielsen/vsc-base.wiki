@@ -4,8 +4,8 @@
 
 Spellcheck has found some typos:
 
-getSubrelativePathFromAbsoluteRootPath => getSubRelativePathFromAbsoluteRootPath
-varifyModuleMethods => verifyModuleMethods
+getSubrelativePathFromAbsoluteRootPath => [getSubRelativePathFromAbsoluteRootPath](http://vsc-base/#getSubRelativePathFromAbsoluteRootPath)
+varifyModuleMethods => [verifyModuleMethods](http://vsc-base/#verifyModuleMethods)
 
 ## 0.8.11
 
