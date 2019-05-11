@@ -1,3 +1,11 @@
+## 0.8.12
+
+### Breaking changes
+
+Spellcheck has found some typos:
+
+getSubrelativePathFromAbsoluteRootPath => getSubRelativePathFromAbsoluteRootPath
+varifyModuleMethods => verifyModuleMethods
 
 ## 0.8.11
 
