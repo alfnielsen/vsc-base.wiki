@@ -1,4 +1,5 @@
-## 0.8.30
+
+## 0.8.31
 
 ### Fixes
 
@@ -18,6 +19,13 @@ All examples has been updated so they will be show with syntax highlight in vsc 
 There are now added test for: raw, system and typescript-base
 Test for the rest of vcs method will be added in the following updates
 (Missing tests: typescript-match, typescript-module-load, typescript-transform, vscode and vscTemplate)
+
+## 0.8.30
+
+### Fix
+
+Fix tsImportModule error on windows.
+(Fix incorrect change of import url!)
 
 ## 0.8.28 + 0.8.29
 
