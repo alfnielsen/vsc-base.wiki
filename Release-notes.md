@@ -1,3 +1,44 @@
+## 0.8.30
+
+### Fixes
+
+Fix system method 'move'
+
+### Added
+
+getLineStreamReader has now optional params 'excludeNewLine' (default value false).
+If set to true it will omit the newline feed from the returned lines.
+
+### Examples
+
+All examples has been updated so they will be show with syntax highlight in vsc autocomplete dropdown.
+
+### Internal: Unit tests
+
+There are now added test for: raw, system and typescript-base
+Test for the rest of vcs method will be added in the following updates
+(Missing tests: typescript-match, typescript-module-load, typescript-transform, vscode and vscTemplate)
+
+## 0.8.28 + 0.8.29
+
+### Add
+
+Add [tsInsertImport](http://vsc-base.org/#tsInsertImport)
+
+### Fix (Small breaking change)
+
+Fix path match in [tsMatchImport](http://vsc-base.org/#tsMatchImport).
+Typescripts 'moduleSpecifier' (the path), returns the path including th e Quotation marks (' or "),
+which meant that the match path needed to include them.
+
+Now they are remove before the match.
+(If you script included them, you need to remove them from your match)
+
+### Internal changes
+
+The compiler script for vsc-base is updated,
+and it ready to be the base for creating more consisting test for all
+
 ## 0.8.27
 
 ### Add
