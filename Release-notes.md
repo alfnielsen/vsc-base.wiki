@@ -3,6 +3,7 @@
 ### Added
 
 New ts match method: [tsMatchVariableList](http://vsc-base.org/#tsMatchVariableList)
+
 This match method find an declaration
 ex: const foo = 1
 ex: const foo = 1, foo2 = 2
