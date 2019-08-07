@@ -36,11 +36,11 @@ if the member don't exist
 [tsInsertImport](http://vsc-base.org/#tsInsertImport) has now 'options' params instead of
 direct params 'isDefault' and 'useDoubleQuotation' which are now both part of the options params.
 
-EX
-Before:
-vsc.tsInsertImport(source1, 't', './t.ts', true, true)
-Now:
-vsc.tsInsertImport(source1, 't', './t.ts', { isDefault: true, useDoubleQuotation: true })
+**EX**
+
+> Before: vsc.tsInsertImport(source1, 't', './t.ts', true, true)
+
+> Now: vsc.tsInsertImport(source1, 't', './t.ts', { isDefault: true, useDoubleQuotation: true })
 
 [tsInsertImport](http://vsc-base.org/#tsInsertImport) has also been fix so it don't duplicate importNames like
 import { t, t } form './x.ts' when you insert 't'
