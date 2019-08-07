@@ -2,7 +2,7 @@
 
 ### Added
 
-*New ts match method:* [tsMatchVariableList](http://vsc-base.org/#tsMatchVariableList)
+**New ts match method:** [tsMatchVariableList](http://vsc-base.org/#tsMatchVariableList)
 
 This match method find an declaration
 
@@ -14,7 +14,7 @@ While [tsMatchVariable](http://vsc-base.org/#tsMatchVariable) only finds 'foo = 
 
 Also added [tsIsVariableList](http://vsc-base.org/#tsIsVariableList)
 
-*New ts top level transform methods added:*
+**New ts top level transform methods added:**
 
 [tsInsertVariableObjectProperty](http://vsc-base.org/#tsInsertVariableObjectProperty)
 
