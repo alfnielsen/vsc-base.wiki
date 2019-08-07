@@ -1,3 +1,57 @@
+## 0.9
+
+### Added
+
+New ts match method: [tsMatchVariableList](http://vsc-base.org/#tsMatchVariableList)
+This match method find an declaration
+ex: const foo = 1
+ex: const foo = 1, foo2 = 2
+While [tsMatchVariable](http://vsc-base.org/#tsMatchVariable) only finds 'foo = 1' part
+
+Also added [tsIsVariableList](http://vsc-base.org/#tsIsVariableList)
+
+New ts top level transform methods added:
+
+[tsInsertVariableObjectProperty](http://vsc-base.org/#tsInsertVariableObjectProperty)
+
+It will add a key-value pair to a variable thats in ObjectExpression,
+if the key don't exist
+
+[tsInsertInterfaceMember](http://vsc-base.org/#tsInsertInterfaceMember)
+
+It will add a member to an interface
+if the member don't exist
+
+[tsInsertEnumMember](http://vsc-base.org/#tsInsertEnumMember)
+
+It will add a member to an enum instance
+if the member don't exist
+
+### Breaking changes + fix
+
+[tsInsertImport](http://vsc-base.org/#tsInsertImport) has now 'options' params instead of
+direct params 'isDefault' and 'useDoubleQuotation' which are now both part of the options params.
+
+EX
+Before:
+vsc.tsInsertImport(source1, 't', './t.ts', true, true)
+Now:
+vsc.tsInsertImport(source1, 't', './t.ts', { isDefault: true, useDoubleQuotation: true })
+
+[tsInsertImport](http://vsc-base.org/#tsInsertImport) has also been fix so it don't duplicate importNames like
+import { t, t } form './x.ts' when you insert 't'
+
+### Internal
+
+New area typescript-top-level-transform has been added.
+For now all method here are insert methods, that accept a source and return a transformed source.
+Method in this area are:
+
+-  [tsInsertImport](http://vsc-base.org/#tsInsertImport)
+-  [tsInsertVariableObjectProperty](http://vsc-base.org/#tsInsertVariableObjectProperty)
+-  [tsInsertInterfaceMember](http://vsc-base.org/#tsInsertInterfaceMember)
+-  [tsInsertEnumMember](http://vsc-base.org/#tsInsertEnumMember)
+
 
 ## 0.8.31
 
