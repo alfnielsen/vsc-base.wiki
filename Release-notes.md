@@ -5,8 +5,8 @@
 New ts match method: [tsMatchVariableList](http://vsc-base.org/#tsMatchVariableList)
 
 This match method find an declaration
-ex: const foo = 1
-ex: const foo = 1, foo2 = 2
+> ex: const foo = 1
+> ex: const foo = 1, foo2 = 2
 While [tsMatchVariable](http://vsc-base.org/#tsMatchVariable) only finds 'foo = 1' part
 
 Also added [tsIsVariableList](http://vsc-base.org/#tsIsVariableList)
