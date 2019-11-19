@@ -1,3 +1,27 @@
+## 0.9.3
+
+### Added
+
+Add new raw methods:
+
+- [escapeHtml](http://vsc-base.org/#escapeHtml)
+
+Add new ts methods:
+
+- [tsCreateProgram](http://vsc-base.org/#tsCreateProgram)
+
+Add new area: **webview**
+
+New webview methods added:
+
+- [startWebview](http://vsc-base.org/#startWebview)
+
+- [setupWebViewConnection](http://vsc-base.org/#setupWebViewConnection)
+
+- [initWebView](http://vsc-base.org/#initWebView)
+
+- [WebViewHTMLTemplate](http://vsc-base.org/#WebViewHTMLTemplate)
+
 ## 0.9.2
 
 ### Added
