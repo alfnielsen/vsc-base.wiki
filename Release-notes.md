@@ -1,3 +1,9 @@
+## 0.9.7
+
+Add new vscode methods:
+
+- [open](http://vsc-base.org/#open)
+
 ## 0.9.3
 
 ### Added
