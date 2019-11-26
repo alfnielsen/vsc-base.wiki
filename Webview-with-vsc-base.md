@@ -114,7 +114,6 @@ Note that it set a color in the **style** using vscode color variable to match u
    });
    dispose()
    vsc.showMessage("Script Done!");
-}
 
 ```
 
@@ -137,6 +136,4 @@ Note that it set a color in the **style** using vscode color variable to match u
             break;
       }
    });
-}
-
 ```
