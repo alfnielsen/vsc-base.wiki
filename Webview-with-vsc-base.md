@@ -116,5 +116,27 @@ Note that it set a color in the **style** using vscode color variable to match u
    vsc.showMessage("Script Done!");
 }
 
+```
+
+
+
+
+**Load custom html page example:**
+
+```ts
+   const pathToExtensionHtmlFile = vsc.joinPaths(context.extensionPath, 'src/test-webview.html');
+   const html = await vsc.getFileContent(pathToExtensionHtmlFile)
+   const { sendSetHTML: set, onCommand, dispose } = vsc.startWebview(context, {
+      title: "Html Webview",
+      html
+   });
+   await onCommand(async (command, value, resolve) => {
+      switch (command) {
+         case "info":
+            vsc.showMessage(value);
+            break;
+      }
+   });
+}
 
 ```
