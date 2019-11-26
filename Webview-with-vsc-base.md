@@ -126,7 +126,7 @@ Note that it set a color in the **style** using vscode color variable to match u
 ```ts
    const pathToExtensionHtmlFile = vsc.joinPaths(context.extensionPath, 'src/test-webview.html');
    const html = await vsc.getFileContent(pathToExtensionHtmlFile)
-   const { sendSetHTML: set, onCommand, dispose } = vsc.startWebview(context, {
+   const { onCommand } = vsc.startWebview(context, {
       title: "Html Webview",
       html
    });
