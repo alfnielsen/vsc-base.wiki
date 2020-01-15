@@ -140,6 +140,7 @@ Note that it set a color in the **style** using vscode color variable to match u
 
 
 **Used as a simple display/log (No interaction)**
+
 This will create a webview (the script/extension will continue, and not wait for any interaction)
 ```ts
   vsc.startWebview(context, {
