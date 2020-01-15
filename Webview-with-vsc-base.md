@@ -1,5 +1,5 @@
 # Webview example with vsc-base 
-_(Will be updated with more example - last update 2019-11-26)_
+_(Will be updated with more example - last update 2020-01-15)_
 
 Webviews are fantastic, and vsc-base try to make it at easy to work with as possible.
 
@@ -32,7 +32,7 @@ So let see some examples:
        </div>
     `});
   let count = 1;
-  onCommand(async (command, value, resolve) => {
+  await onCommand(async (command, value, resolve) => {
     switch (command) {
       case "ping":
         set("#info", "Ping!" + count++);
@@ -135,5 +135,23 @@ Note that it set a color in the **style** using vscode color variable to match u
             vsc.showMessage(value);
             break;
       }
+   });
+```
+
+
+**Used as a simple display/log (No interaction)**
+This will create a webview (the script/extension will continue, and not wait for any interaction)
+```ts
+  vsc.startWebview(context, {
+      title: "Log some data",
+      style: `.error { color: red } .warning { color: orange }`,
+      showOptions: 2, // this will open the webview in column 2
+      body: `
+      <h3>Log:</h3>
+      ${logs.map(l=>{
+         let _class = l.error ? 'error' ? l.warning ? 'warning' : '' 
+         return `<div>[${l.time}] <span class='${_class}'>${l.message}</span></div>`
+      })}
+    `
    });
 ```
